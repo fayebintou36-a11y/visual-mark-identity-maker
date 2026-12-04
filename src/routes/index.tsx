@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import { CheckCircle2, ShieldCheck, Smartphone, Loader2 } from "lucide-react";
@@ -9,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { registrationSchema } from "@/lib/registration-schema";
-import { submitRegistration } from "@/lib/registration.functions";
+import { submitRegistration } from "@/lib/registration-submit";
 import { BrandLogo } from "@/components/brand-logo";
 
 export const Route = createFileRoute("/")({
@@ -29,7 +28,6 @@ export const Route = createFileRoute("/")({
 type Fields = "lastName" | "firstName" | "phone" | "plate" | "vehicleColor" | "consent";
 
 function Index() {
-  const submit = useServerFn(submitRegistration);
   const [startedAt] = useState(() => Date.now());
   const [values, setValues] = useState({ lastName: "", firstName: "", phone: "", plate: "", vehicleColor: "", website: "" });
   const [consent, setConsent] = useState(false);
@@ -38,7 +36,7 @@ function Index() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const mutation = useMutation({
-    mutationFn: submit,
+    mutationFn: submitRegistration,
     onSuccess: (res) => {
       if (res.ok) setReference(res.reference);
       else setServerError(res.error);
@@ -60,7 +58,7 @@ function Index() {
       return;
     }
     setErrors({});
-    mutation.mutate({ data: { ...parsed.data, website: values.website, startedAt } });
+    mutation.mutate({ ...parsed.data, website: values.website, startedAt });
   };
 
   const field = (id: "lastName" | "firstName" | "phone" | "plate" | "vehicleColor", label: string, props: React.ComponentProps<typeof Input>) => (

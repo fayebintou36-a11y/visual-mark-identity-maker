@@ -122,6 +122,16 @@ export type Database = {
         }
         Returns: boolean
       }
+      submit_registration: {
+        Args: {
+          _first_name: string
+          _last_name: string
+          _phone: string
+          _plate: string
+          _vehicle_color: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin"
