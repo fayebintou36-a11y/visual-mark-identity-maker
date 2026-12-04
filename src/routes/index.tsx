@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { registrationSchema } from "@/lib/registration-schema";
 import { submitRegistration } from "@/lib/registration.functions";
-import logo from "@/assets/logo-gie-vip.jpg.asset.json";
+const logo = { url: "/logo-gie-vip.jpg" };
 
 export const Route = createFileRoute("/")({
   head: () => ({

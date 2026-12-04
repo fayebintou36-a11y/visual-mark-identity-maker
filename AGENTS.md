@@ -34,3 +34,4 @@ use the editor.
 - Validation lives in `src/lib/registration-schema.ts`, shared by form, admin edit and server. Why: one source of truth.
 - Admin role is granted by a trigger on every new auth user; public sign-up is disabled. Why: only the owner creates manager accounts.
 - Audit of edits/deletes is done by DB triggers into `registration_audit`. Why: traceability can't be bypassed by the client.
+- The logo is a real file in public/ (not a Lovable CDN pointer) because the app is also hosted on Vercel, where /__l5e asset URLs don't resolve.

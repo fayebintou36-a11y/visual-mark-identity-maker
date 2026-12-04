@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import logo from "@/assets/logo-gie-vip.jpg.asset.json";
+const logo = { url: "/logo-gie-vip.jpg" };
 
 export function SiteHeader({ right }: { right?: React.ReactNode }) {
   return (
