@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { registrationSchema } from "@/lib/registration-schema";
 import { submitRegistration } from "@/lib/registration.functions";
-const logo = { url: "/logo-gie-vip.jpg" };
+import { BrandLogo } from "@/components/brand-logo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -95,7 +95,7 @@ function Index() {
               <li className="flex items-center gap-2"><ShieldCheck className="size-4 text-sn-yellow" /> Données protégées</li>
             </ul>
           </div>
-          <img src={logo.url} alt="" width={220} height={220} className="hidden size-56 rounded-full shadow-card ring-4 ring-navy-foreground/20 md:block" />
+          <BrandLogo size={220} alt="" className="hidden size-56 rounded-full shadow-card ring-4 ring-navy-foreground/20 md:block" />
         </div>
       </section>
 
