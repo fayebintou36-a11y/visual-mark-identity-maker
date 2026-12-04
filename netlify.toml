@@ -1,0 +1,8 @@
+# Netlify build: the app is built for Cloudflare by default; this switches the server output to Netlify Functions.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NITRO_PRESET = "netlify"
+  NODE_VERSION = "22"
