@@ -15,6 +15,13 @@
       "when": 1796412038427,
       "tag": "0001_unique_phone_plate",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796412162479,
+      "tag": "0002_add_vehicle_color",
+      "breakpoints": true
     }
   ]
 }

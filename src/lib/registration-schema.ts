@@ -15,6 +15,7 @@ export const registrationSchema = z.object({
     .string()
     .transform(normalizePlate)
     .pipe(z.string().min(4, "Matricule invalide").max(15, "Matricule invalide").regex(/^[A-Z0-9 -]+$/, "Lettres, chiffres et tirets uniquement")),
+  vehicleColor: z.string().trim().min(2, "Indiquez la couleur du véhicule").max(30, "Couleur trop longue"),
   consent: z.literal(true, { message: "Vous devez cocher la case de certification" }),
 });
 

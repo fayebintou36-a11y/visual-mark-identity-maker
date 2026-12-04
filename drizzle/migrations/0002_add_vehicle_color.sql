@@ -1,0 +1,1 @@
+alter table public.driver_registrations add column vehicle_color text not null default '';

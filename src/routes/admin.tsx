@@ -31,7 +31,7 @@ export const Route = createFileRoute("/admin")({
   component: AdminPage,
 });
 
-type Reg = { id: string; reference: string; last_name: string; first_name: string; phone: string; plate: string; created_at: string; updated_at: string };
+type Reg = { id: string; reference: string; last_name: string; first_name: string; phone: string; plate: string; vehicle_color: string; created_at: string; updated_at: string };
 
 function AdminPage() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
@@ -178,10 +178,10 @@ function Dashboard({ userId }: { userId: string }) {
           </div>
           <div className="overflow-x-auto rounded-xl bg-card shadow-sm">
             <Table>
-              <TableHeader><TableRow><TableHead>Référence</TableHead><TableHead>Nom</TableHead><TableHead>Prénom</TableHead><TableHead>Téléphone</TableHead><TableHead>Matricule</TableHead><TableHead>Date</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
+              <TableHeader><TableRow><TableHead>Référence</TableHead><TableHead>Nom</TableHead><TableHead>Prénom</TableHead><TableHead>Téléphone</TableHead><TableHead>Matricule</TableHead><TableHead>Couleur</TableHead><TableHead>Date</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
               <TableBody>
-                {regs.isLoading && <TableRow><TableCell colSpan={7} className="text-center">Chargement…</TableCell></TableRow>}
-                {regs.data && !filtered.length && <TableRow><TableCell colSpan={7} className="py-10 text-center text-muted-foreground">Aucune inscription</TableCell></TableRow>}
+                {regs.isLoading && <TableRow><TableCell colSpan={8} className="text-center">Chargement…</TableCell></TableRow>}
+                {regs.data && !filtered.length && <TableRow><TableCell colSpan={8} className="py-10 text-center text-muted-foreground">Aucune inscription</TableCell></TableRow>}
                 {filtered.map((r) => (
                   <TableRow key={r.id}>
                     <TableCell className="font-mono text-xs">{r.reference}</TableCell>
@@ -189,6 +189,7 @@ function Dashboard({ userId }: { userId: string }) {
                     <TableCell>{r.first_name}</TableCell>
                     <TableCell>{r.phone}</TableCell>
                     <TableCell>{r.plate}</TableCell>
+                    <TableCell>{r.vehicle_color}</TableCell>
                     <TableCell className="whitespace-nowrap text-sm text-muted-foreground">{new Date(r.created_at).toLocaleString("fr-FR")}</TableCell>
                     <TableCell className="whitespace-nowrap text-right">
                       <Button size="icon" variant="ghost" aria-label="Modifier" onClick={() => setEditing(r)}><Pencil /></Button>
@@ -238,7 +239,7 @@ function Dashboard({ userId }: { userId: string }) {
   );
 }
 
-const LABELS: Record<string, string> = { last_name: "Nom", first_name: "Prénom", phone: "Téléphone", plate: "Matricule" };
+const LABELS: Record<string, string> = { last_name: "Nom", first_name: "Prénom", phone: "Téléphone", plate: "Matricule", vehicle_color: "Couleur" };
 function describe(before: unknown, after: unknown) {
   const b = (before ?? {}) as Record<string, unknown>;
   if (!after) return `${String(b["first_name"] ?? "")} ${String(b["last_name"] ?? "")} · ${String(b["plate"] ?? "")}`;
@@ -256,13 +257,13 @@ function Stat({ label, value, icon }: { label: string; value: React.ReactNode; i
 }
 
 function EditDialog({ reg, onClose, onSaved }: { reg: Reg; onClose: () => void; onSaved: () => void }) {
-  const [v, setV] = useState({ lastName: reg.last_name, firstName: reg.first_name, phone: reg.phone, plate: reg.plate });
+  const [v, setV] = useState({ lastName: reg.last_name, firstName: reg.first_name, phone: reg.phone, plate: reg.plate, vehicleColor: reg.vehicle_color });
   const [error, setError] = useState<string | null>(null);
   const save = useMutation({
     mutationFn: async () => {
       const p = registrationSchema.safeParse({ ...v, consent: true });
       if (!p.success) throw new Error(p.error.issues[0]?.message ?? "Données invalides");
-      const { error: err } = await supabase.from("driver_registrations").update({ last_name: p.data.lastName, first_name: p.data.firstName, phone: p.data.phone, plate: p.data.plate }).eq("id", reg.id);
+      const { error: err } = await supabase.from("driver_registrations").update({ last_name: p.data.lastName, first_name: p.data.firstName, phone: p.data.phone, plate: p.data.plate, vehicle_color: p.data.vehicleColor }).eq("id", reg.id);
       if (err?.code === "23505") throw new Error(err.message.includes("plate") ? "Ce matricule est déjà utilisé par une autre inscription." : "Ce numéro est déjà utilisé par une autre inscription.");
       if (err) throw new Error("Enregistrement impossible");
     },
@@ -276,7 +277,7 @@ function EditDialog({ reg, onClose, onSaved }: { reg: Reg; onClose: () => void; 
     <Dialog open onOpenChange={(o) => !o && onClose()}>
       <DialogContent>
         <DialogHeader><DialogTitle>Modifier {reg.reference}</DialogTitle></DialogHeader>
-        <div className="grid gap-4 sm:grid-cols-2">{f("lastName", "Nom")}{f("firstName", "Prénom")}{f("phone", "Téléphone")}{f("plate", "Matricule")}</div>
+        <div className="grid gap-4 sm:grid-cols-2">{f("lastName", "Nom")}{f("firstName", "Prénom")}{f("phone", "Téléphone")}{f("plate", "Matricule")}{f("vehicleColor", "Couleur du véhicule")}</div>
         {error && <p className="text-sm text-destructive">{error}</p>}
         <DialogFooter>
           <Button variant="outline" onClick={onClose}>Annuler</Button>

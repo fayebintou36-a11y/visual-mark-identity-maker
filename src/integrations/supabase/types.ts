@@ -25,6 +25,7 @@ export type Database = {
           plate: string
           reference: string
           updated_at: string
+          vehicle_color: string
         }
         ComputedFields: never
         Insert: {
@@ -37,6 +38,7 @@ export type Database = {
           plate: string
           reference?: string
           updated_at?: string
+          vehicle_color?: string
         }
         Update: {
           consent?: boolean
@@ -48,6 +50,7 @@ export type Database = {
           plate?: string
           reference?: string
           updated_at?: string
+          vehicle_color?: string
         }
         Relationships: []
       }

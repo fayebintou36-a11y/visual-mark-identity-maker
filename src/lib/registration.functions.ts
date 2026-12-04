@@ -16,7 +16,7 @@ export const submitRegistration = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
       .from("driver_registrations")
-      .insert({ last_name: data.lastName, first_name: data.firstName, phone: data.phone, plate: data.plate, consent: true })
+      .insert({ last_name: data.lastName, first_name: data.firstName, phone: data.phone, plate: data.plate, vehicle_color: data.vehicleColor, consent: true })
       .select("reference")
       .single();
     if (error?.code === "23505") {

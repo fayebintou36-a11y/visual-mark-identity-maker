@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { registrationSchema } from "@/lib/registration-schema";
 
-const base = { lastName: "Diop", firstName: "Moussa", phone: "+221 77 123 45 67", plate: "dk 1234 ab", consent: true };
+const base = { lastName: "Diop", firstName: "Moussa", phone: "+221 77 123 45 67", plate: "dk 1234 ab", vehicleColor: "Blanc", consent: true };
 
 describe("registrationSchema", () => {
   it("accepte une inscription valide et normalise", () => {

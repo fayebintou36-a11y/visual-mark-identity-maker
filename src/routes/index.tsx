@@ -26,12 +26,12 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Fields = "lastName" | "firstName" | "phone" | "plate" | "consent";
+type Fields = "lastName" | "firstName" | "phone" | "plate" | "vehicleColor" | "consent";
 
 function Index() {
   const submit = useServerFn(submitRegistration);
   const [startedAt] = useState(() => Date.now());
-  const [values, setValues] = useState({ lastName: "", firstName: "", phone: "", plate: "", website: "" });
+  const [values, setValues] = useState({ lastName: "", firstName: "", phone: "", plate: "", vehicleColor: "", website: "" });
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<Fields, string>>>({});
   const [reference, setReference] = useState<string | null>(null);
@@ -63,7 +63,7 @@ function Index() {
     mutation.mutate({ data: { ...parsed.data, website: values.website, startedAt } });
   };
 
-  const field = (id: "lastName" | "firstName" | "phone" | "plate", label: string, props: React.ComponentProps<typeof Input>) => (
+  const field = (id: "lastName" | "firstName" | "phone" | "plate" | "vehicleColor", label: string, props: React.ComponentProps<typeof Input>) => (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label} <span className="text-destructive">*</span></Label>
       <Input
@@ -126,6 +126,7 @@ function Index() {
               </div>
               {field("phone", "Numéro de téléphone", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "77 123 45 67" })}
               {field("plate", "Matricule automobile du véhicule", { autoCapitalize: "characters", placeholder: "DK 1234 AB" })}
+              {field("vehicleColor", "Couleur du véhicule", { placeholder: "Blanc, jaune et noir…" })}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
               <div className="space-y-1.5">
                 <div className="flex items-start gap-3 rounded-lg bg-muted p-3">
