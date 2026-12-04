@@ -125,10 +125,10 @@ function Dashboard({ userId }: { userId: string }) {
 
   const filtered = useMemo(() => {
     const t = q.trim().toLowerCase();
-    const p = plate.trim().toUpperCase().replace(/\s+/g, "");
+    const p = plate.trim().toUpperCase().replace(/[\s-]/g, "");
     return (regs.data ?? []).filter((r) => {
       if (t && ![r.last_name, r.first_name, r.phone, `${r.first_name} ${r.last_name}`].some((v) => v.toLowerCase().includes(t))) return false;
-      if (p && !r.plate.replace(/\s+/g, "").includes(p)) return false;
+      if (p && !r.plate.replace(/[\s-]/g, "").includes(p)) return false;
       const d = r.created_at.slice(0, 10);
       if (from && d < from) return false;
       if (to && d > to) return false;
@@ -271,7 +271,7 @@ function EditDialog({ reg, onClose, onSaved }: { reg: Reg; onClose: () => void; 
     onError: (e) => setError(e.message),
   });
   const f = (k: keyof typeof v, label: string) => (
-    <div className="space-y-1.5"><Label htmlFor={`e-${k}`}>{label}</Label><Input id={`e-${k}`} value={v[k]} onChange={(e) => setV((s) => ({ ...s, [k]: e.target.value }))} /></div>
+    <div className="space-y-1.5"><Label htmlFor={`e-${k}`}>{label}</Label><Input id={`e-${k}`} value={v[k]} onChange={(e) => { const next = k === "plate" ? formatPlate(e.target.value) : e.target.value; setV((s) => ({ ...s, [k]: next })); }} /></div>
   );
   return (
     <Dialog open onOpenChange={(o) => !o && onClose()}>

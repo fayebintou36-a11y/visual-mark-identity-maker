@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { registrationSchema } from "@/lib/registration-schema";
+import { registrationSchema, formatPlate } from "@/lib/registration-schema";
 import { submitRegistration } from "@/lib/registration-submit";
 import { BrandLogo } from "@/components/brand-logo";
 
@@ -61,13 +61,13 @@ function Index() {
     mutation.mutate({ ...parsed.data, website: values.website, startedAt });
   };
 
-  const field = (id: "lastName" | "firstName" | "phone" | "plate" | "vehicleColor", label: string, props: React.ComponentProps<typeof Input>) => (
+  const field = (id: "lastName" | "firstName" | "phone" | "plate" | "vehicleColor", label: string, { format, ...props }: React.ComponentProps<typeof Input> & { format?: (v: string) => string }) => (
     <div className="space-y-1.5">
       <Label htmlFor={id}>{label} <span className="text-destructive">*</span></Label>
       <Input
         id={id}
         value={values[id]}
-        onChange={(e) => setValues((v) => ({ ...v, [id]: e.target.value }))}
+        onChange={(e) => { const next = format ? format(e.target.value) : e.target.value; setValues((v) => ({ ...v, [id]: next })); }}
         aria-invalid={!!errors[id]}
         className="h-12 text-base"
         {...props}
@@ -123,7 +123,7 @@ function Index() {
                 {field("firstName", "Prénom", { autoComplete: "given-name", placeholder: "Moussa" })}
               </div>
               {field("phone", "Numéro de téléphone", { type: "tel", inputMode: "tel", autoComplete: "tel", placeholder: "77 123 45 67" })}
-              {field("plate", "Matricule automobile du véhicule", { autoCapitalize: "characters", placeholder: "DK 1234 AB" })}
+              {field("plate", "Matricule automobile du véhicule", { autoCapitalize: "characters", placeholder: "DK-123-AB", format: formatPlate })}
               {field("vehicleColor", "Couleur du véhicule", { placeholder: "Blanc, jaune et noir…" })}
               <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" value={values.website} onChange={(e) => setValues((v) => ({ ...v, website: e.target.value }))} />
               <div className="space-y-1.5">
