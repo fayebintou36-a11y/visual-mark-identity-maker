@@ -30,7 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Public registrations insert only through `submitRegistration` server fn (service role, honeypot + per-phone rate check); anon has no table access. Why: keep personal data private.
+- Public registrations insert only through `submitRegistration` server fn (service role, honeypot + unique phone/plate indexes); anon has no table access. Why: keep personal data private.
 - Validation lives in `src/lib/registration-schema.ts`, shared by form, admin edit and server. Why: one source of truth.
 - Admin role is granted by a trigger on every new auth user; public sign-up is disabled. Why: only the owner creates manager accounts.
 - Audit of edits/deletes is done by DB triggers into `registration_audit`. Why: traceability can't be bypassed by the client.

@@ -263,6 +263,7 @@ function EditDialog({ reg, onClose, onSaved }: { reg: Reg; onClose: () => void; 
       const p = registrationSchema.safeParse({ ...v, consent: true });
       if (!p.success) throw new Error(p.error.issues[0]?.message ?? "Données invalides");
       const { error: err } = await supabase.from("driver_registrations").update({ last_name: p.data.lastName, first_name: p.data.firstName, phone: p.data.phone, plate: p.data.plate }).eq("id", reg.id);
+      if (err?.code === "23505") throw new Error(err.message.includes("plate") ? "Ce matricule est déjà utilisé par une autre inscription." : "Ce numéro est déjà utilisé par une autre inscription.");
       if (err) throw new Error("Enregistrement impossible");
     },
     onSuccess: () => { toast.success("Inscription modifiée"); onSaved(); onClose(); },

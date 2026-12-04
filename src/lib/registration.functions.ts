@@ -14,20 +14,15 @@ export const submitRegistration = createServerFn({ method: "POST" })
       return { ok: false as const, error: "Envoi trop rapide, veuillez réessayer." };
     }
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const since = new Date(Date.now() - 10 * 60 * 1000).toISOString();
-    const { count } = await supabaseAdmin
-      .from("driver_registrations")
-      .select("id", { count: "exact", head: true })
-      .eq("phone", data.phone)
-      .gte("created_at", since);
-    if ((count ?? 0) >= 2) {
-      return { ok: false as const, error: "Trop d'inscriptions avec ce numéro. Réessayez plus tard." };
-    }
     const { data: row, error } = await supabaseAdmin
       .from("driver_registrations")
       .insert({ last_name: data.lastName, first_name: data.firstName, phone: data.phone, plate: data.plate, consent: true })
       .select("reference")
       .single();
+    if (error?.code === "23505") {
+      const field = error.message.includes("plate") ? "Ce matricule" : "Ce numéro de téléphone";
+      return { ok: false as const, error: `${field} est déjà inscrit au recensement.` };
+    }
     if (error) {
       console.error("registration insert failed", error.message);
       return { ok: false as const, error: "Enregistrement impossible pour le moment. Réessayez." };

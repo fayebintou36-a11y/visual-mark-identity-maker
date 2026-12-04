@@ -1,0 +1,2 @@
+create unique index driver_registrations_phone_key on public.driver_registrations (phone);
+create unique index driver_registrations_plate_key on public.driver_registrations ((replace(plate, ' ', '')));
