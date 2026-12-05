@@ -8,7 +8,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { registrationSchema, formatPlate } from "@/lib/registration-schema";
-import { submitRegistration } from "@/lib/registration-submit";
+import { submitRegistration, fetchRegistrationsOpen } from "@/lib/registration-submit";
+import { useQuery } from "@tanstack/react-query";
 import { BrandLogo } from "@/components/brand-logo";
 
 export const Route = createFileRoute("/")({
@@ -34,6 +35,9 @@ function Index() {
   const [errors, setErrors] = useState<Partial<Record<Fields, string>>>({});
   const [reference, setReference] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
+
+  const open = useQuery({ queryKey: ["registrations-open"], queryFn: fetchRegistrationsOpen });
+  const closed = open.data === false;
 
   const mutation = useMutation({
     mutationFn: submitRegistration,
@@ -111,6 +115,14 @@ function Index() {
                 <p className="mt-1 font-display text-2xl font-black text-primary" data-testid="reference">{reference}</p>
               </div>
               <p className="mt-3 text-sm text-muted-foreground">Conservez ce numéro (capture d'écran conseillée).</p>
+            </div>
+          ) : closed ? (
+            <div className="text-center" data-testid="closed">
+              <ShieldCheck className="mx-auto size-14 text-primary" />
+              <h2 className="mt-4 font-display text-2xl font-extrabold">Inscriptions closes</h2>
+              <p className="mt-3 text-muted-foreground">
+                Le nombre maximum de 80 chauffeurs recensés est atteint. Merci de votre intérêt pour le GIE VIP BOK GUIS GUIS TRANSPORT SENEGAL.
+              </p>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="space-y-5">

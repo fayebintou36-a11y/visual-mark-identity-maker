@@ -122,6 +122,7 @@ export type Database = {
         }
         Returns: boolean
       }
+      registrations_open: { Args: Record<PropertyKey, never>; Returns: boolean }
       submit_registration: {
         Args: {
           _first_name: string
