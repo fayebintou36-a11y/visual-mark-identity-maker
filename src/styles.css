@@ -178,3 +178,430 @@
 @utility flag-stripe {
   background-image: linear-gradient(90deg, var(--sn-green) 0 33.33%, var(--sn-yellow) 33.33% 66.66%, var(--sn-red) 66.66%);
 }
+
+/* Homepage hero: a lightweight CSS 3D scene, with no canvas or external assets. */
+.hero-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--navy-foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--navy-foreground) 4%, transparent) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.hero-backdrop span {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(4px);
+  opacity: 0.5;
+}
+
+.hero-backdrop span:nth-child(1) {
+  width: 28rem;
+  height: 28rem;
+  right: -8rem;
+  top: -12rem;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 70%, transparent), transparent 70%);
+}
+
+.hero-backdrop span:nth-child(2) {
+  width: 20rem;
+  height: 20rem;
+  left: 30%;
+  bottom: -12rem;
+  background: radial-gradient(circle, color-mix(in oklab, var(--sn-yellow) 16%, transparent), transparent 70%);
+}
+
+.hero-backdrop span:nth-child(3) {
+  width: 7px;
+  height: 7px;
+  left: 8%;
+  top: 24%;
+  background: var(--sn-yellow);
+  box-shadow: 42vw 12vh 0 var(--sn-green), 70vw 35vh 0 var(--sn-yellow), 18vw 50vh 0 var(--navy-foreground);
+  animation: hero-pulse 4s ease-in-out infinite;
+}
+
+.hero-copy {
+  animation: hero-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-cta {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.hero-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px -12px color-mix(in oklab, var(--sn-yellow) 60%, transparent);
+}
+
+.hero-scene {
+  position: relative;
+  width: min(100%, 30rem);
+  height: 23rem;
+  margin-inline: auto;
+  perspective: 1100px;
+  animation: hero-enter 1s 0.12s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-aura {
+  position: absolute;
+  inset: 5% 5% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 55%, transparent), transparent 68%);
+  filter: blur(26px);
+}
+
+.hero-stage {
+  position: absolute;
+  inset: 1.5rem 2rem 1rem;
+  transform-style: preserve-3d;
+  transform: rotateX(7deg) rotateY(-10deg) rotateZ(1deg);
+  animation: hero-stage-float 7s ease-in-out infinite;
+}
+
+.hero-panel,
+.hero-panel-edge {
+  position: absolute;
+  inset: 1rem;
+  border-radius: 2rem;
+}
+
+.hero-panel-edge {
+  transform: translate3d(12px, 15px, -22px);
+  border: 1px solid color-mix(in oklab, var(--navy-foreground) 12%, transparent);
+  background: color-mix(in oklab, var(--navy) 80%, transparent);
+  box-shadow: 0 35px 50px -20px color-mix(in oklab, var(--navy) 90%, transparent);
+}
+
+.hero-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1.1rem;
+  border: 1px solid color-mix(in oklab, var(--navy-foreground) 20%, transparent);
+  background: linear-gradient(145deg, color-mix(in oklab, var(--navy-foreground) 16%, transparent), color-mix(in oklab, var(--navy-foreground) 5%, transparent));
+  box-shadow: inset 0 1px 0 color-mix(in oklab, var(--navy-foreground) 20%, transparent), 0 24px 60px -20px color-mix(in oklab, var(--navy) 90%, transparent);
+  backdrop-filter: blur(18px);
+  transform: translateZ(22px);
+}
+
+.hero-panel-shine {
+  position: absolute;
+  inset: -60% auto auto -30%;
+  width: 55%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--navy-foreground) 10%, transparent), transparent);
+  transform: rotate(24deg);
+  animation: hero-shine 7s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-panel-topline {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: color-mix(in oklab, var(--navy-foreground) 70%, transparent);
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero-status-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--sn-green);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--sn-green) 16%, transparent);
+}
+
+.hero-panel-code {
+  margin-left: auto;
+  color: var(--sn-yellow);
+}
+
+.hero-logo-platform {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+}
+
+.hero-logo-halo {
+  position: absolute;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--sn-yellow) 30%, transparent);
+  box-shadow: 0 0 45px color-mix(in oklab, var(--primary) 45%, transparent), inset 0 0 30px color-mix(in oklab, var(--navy-foreground) 6%, transparent);
+  animation: hero-pulse 4s ease-in-out infinite;
+}
+
+.hero-logo {
+  position: relative;
+  border: 5px solid color-mix(in oklab, var(--navy-foreground) 82%, transparent);
+  box-shadow: 0 18px 30px -12px color-mix(in oklab, var(--navy) 90%, transparent), 0 0 0 5px color-mix(in oklab, var(--navy-foreground) 10%, transparent);
+  transform: translateZ(40px);
+}
+
+.hero-route {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid color-mix(in oklab, var(--navy-foreground) 12%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--navy) 35%, transparent);
+}
+
+.hero-route-icon,
+.hero-route-check,
+.hero-chip-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 0.75rem;
+}
+
+.hero-route-icon {
+  width: 2.3rem;
+  height: 2.3rem;
+  color: var(--navy);
+  background: var(--sn-yellow);
+}
+
+.hero-route-copy {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.hero-route-line {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.hero-route-line::before {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--sn-green), var(--sn-yellow), var(--sn-red));
+}
+
+.hero-route-line i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--navy-foreground) 45%, transparent);
+}
+
+.hero-route-check {
+  width: 1.8rem;
+  height: 1.8rem;
+  color: var(--navy-foreground);
+  background: color-mix(in oklab, var(--sn-green) 65%, transparent);
+}
+
+.hero-chip {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid color-mix(in oklab, var(--navy-foreground) 20%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in oklab, var(--navy) 70%, transparent);
+  box-shadow: 0 15px 30px -15px color-mix(in oklab, var(--navy) 95%, transparent);
+  backdrop-filter: blur(16px);
+  transform: translateZ(70px);
+}
+
+.hero-chip strong,
+.hero-chip small {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-chip strong {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+}
+
+.hero-chip small {
+  margin-top: 0.1rem;
+  color: color-mix(in oklab, var(--navy-foreground) 65%, transparent);
+  font-size: 0.58rem;
+}
+
+.hero-chip-icon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--navy-foreground);
+  background: color-mix(in oklab, var(--sn-green) 40%, transparent);
+}
+
+.hero-chip-icon-yellow {
+  color: var(--navy);
+  background: var(--sn-yellow);
+}
+
+.hero-chip-verified {
+  top: 0;
+  right: -0.5rem;
+  animation: hero-chip-float 5s ease-in-out infinite;
+}
+
+.hero-chip-place {
+  bottom: 0.5rem;
+  left: -0.75rem;
+  animation: hero-chip-float 5s 1.2s ease-in-out infinite;
+}
+
+.hero-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid color-mix(in oklab, var(--navy-foreground) 14%, transparent);
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotateX(68deg);
+}
+
+.hero-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--sn-yellow);
+  box-shadow: 0 0 16px var(--sn-yellow);
+}
+
+.hero-orbit-outer {
+  width: 27rem;
+  height: 27rem;
+  animation: hero-orbit-spin 18s linear infinite;
+}
+
+.hero-orbit-inner {
+  width: 22rem;
+  height: 22rem;
+  border-style: dashed;
+  opacity: 0.7;
+  animation: hero-orbit-spin-reverse 22s linear infinite;
+}
+
+.hero-ground {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 0;
+  height: 2rem;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--navy) 80%, transparent);
+  filter: blur(18px);
+  transform: rotateX(70deg);
+}
+
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-stage-float {
+  0%, 100% { transform: rotateX(7deg) rotateY(-10deg) rotateZ(1deg) translateY(0); }
+  50% { transform: rotateX(4deg) rotateY(-5deg) rotateZ(0deg) translateY(-10px); }
+}
+
+@keyframes hero-chip-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+
+@keyframes hero-orbit-spin {
+  from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0); }
+  to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+}
+
+@keyframes hero-orbit-spin-reverse {
+  from { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(360deg); }
+  to { transform: translate(-50%, -50%) rotateX(68deg) rotateZ(0); }
+}
+
+@keyframes hero-shine {
+  0%, 25% { translate: -150% 0; }
+  65%, 100% { translate: 400% 0; }
+}
+
+@keyframes hero-pulse {
+  0%, 100% { opacity: 0.5; scale: 1; }
+  50% { opacity: 0.9; scale: 1.035; }
+}
+
+@media (max-width: 767px) {
+  .hero-scene {
+    width: min(100%, 22rem);
+    height: 19rem;
+  }
+
+  .hero-stage {
+    inset: 1rem 1.25rem 0.75rem;
+    transform: rotateX(5deg) rotateY(-6deg);
+  }
+
+  .hero-panel,
+  .hero-panel-edge {
+    inset: 0.65rem;
+    border-radius: 1.5rem;
+  }
+
+  .hero-logo-halo {
+    width: 9rem;
+    height: 9rem;
+  }
+
+  .hero-orbit-outer { width: 21rem; height: 21rem; }
+  .hero-orbit-inner { width: 17rem; height: 17rem; }
+  .hero-chip { padding: 0.5rem 0.6rem; }
+  .hero-chip-verified { right: -0.2rem; }
+  .hero-chip-place { left: -0.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy,
+  .hero-scene,
+  .hero-stage,
+  .hero-chip,
+  .hero-orbit,
+  .hero-panel-shine,
+  .hero-logo-halo,
+  .hero-backdrop span {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
