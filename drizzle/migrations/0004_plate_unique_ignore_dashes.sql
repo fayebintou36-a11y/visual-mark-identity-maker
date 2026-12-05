@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX driver_registrations_plate_nodash_key ON public.driver_registrations ((regexp_replace(plate, '[\s-]', '', 'g')));
