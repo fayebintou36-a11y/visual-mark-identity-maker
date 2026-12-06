@@ -11,6 +11,8 @@ import { registrationSchema, formatPlate } from "@/lib/registration-schema";
 import { submitRegistration, fetchRegistrationsOpen } from "@/lib/registration-submit";
 import { useQuery } from "@tanstack/react-query";
 import { HeroVisual } from "@/components/hero-visual";
+import { RegistrationClock } from "@/components/registration-clock";
+import { isRegistrationDeadlineReached, REGISTRATION_CLOSED_MESSAGE } from "@/lib/registration-deadline";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -37,7 +39,8 @@ function Index() {
   const [serverError, setServerError] = useState<string | null>(null);
 
   const open = useQuery({ queryKey: ["registrations-open"], queryFn: fetchRegistrationsOpen });
-  const closed = open.data === false;
+  const deadlineReached = isRegistrationDeadlineReached(Date.now());
+  const closed = deadlineReached || open.data === false;
 
   const mutation = useMutation({
     mutationFn: submitRegistration,
@@ -99,14 +102,15 @@ function Index() {
             </p>
             <div className="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Button asChild size="lg" className="hero-cta h-13 rounded-xl bg-sn-yellow px-6 font-display text-sm font-extrabold text-navy shadow-2xl hover:bg-sn-yellow/90">
-                <a href="#inscription">Je m'inscris maintenant <ArrowDown className="size-4" /></a>
+                <a href="#inscription">{closed ? "Inscriptions closes" : "Je m'inscris maintenant"} <ArrowDown className="size-4" /></a>
               </Button>
               <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-navy-foreground/85">
                 <li className="flex items-center gap-2"><Smartphone className="size-4 text-sn-yellow" /> 100% mobile</li>
                 <li className="flex items-center gap-2"><ShieldCheck className="size-4 text-sn-yellow" /> Données protégées</li>
               </ul>
             </div>
-            <div className="mt-8 flex max-w-md items-center gap-5 border-t border-navy-foreground/15 pt-5 text-xs text-navy-foreground/70 sm:text-sm">
+            <RegistrationClock />
+            <div className="mt-5 flex max-w-md items-center gap-5 text-xs text-navy-foreground/70 sm:text-sm">
               <span><strong className="mr-1 font-display text-lg text-navy-foreground">80</strong> places</span>
               <span className="h-6 w-px bg-navy-foreground/20" />
               <span><strong className="mr-1 font-display text-lg text-navy-foreground">0</strong> franc</span>
@@ -138,7 +142,7 @@ function Index() {
               <ShieldCheck className="mx-auto size-14 text-primary" />
               <h2 className="mt-4 font-display text-2xl font-extrabold">Inscriptions closes</h2>
               <p className="mt-3 text-muted-foreground">
-                Le nombre maximum de 80 chauffeurs recensés est atteint. Merci de votre intérêt pour le GIE VIP BOK GUIS GUIS TRANSPORT SENEGAL.
+                {deadlineReached ? REGISTRATION_CLOSED_MESSAGE : "Le nombre maximum de 80 chauffeurs recensés est atteint. Merci de votre intérêt pour le GIE VIP BOK GUIS GUIS TRANSPORT SENEGAL."}
               </p>
             </div>
           ) : (

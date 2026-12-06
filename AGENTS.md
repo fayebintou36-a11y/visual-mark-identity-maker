@@ -36,3 +36,5 @@ use the editor.
 - Audit of edits/deletes is done by DB triggers into `registration_audit`. Why: traceability can't be bypassed by the client.
 - The logo is a real file in public/ (not a Lovable CDN pointer) because the app is also hosted on Vercel, where /__l5e asset URLs don't resolve.
 - netlify.toml sets NITRO_PRESET=netlify for self-hosting on Netlify; Lovable's own build ignores it. Why: default output targets Cloudflare Workers, which Netlify can't deploy.
+- Render the live registration clock after hydration and format it in Africa/Dakar. Why: avoid hydration mismatches and keep the same local time on every visitor's device.
+- Enforce the census deadline in both public DB functions and mirror it in the shared browser deadline module. Why: stale forms and direct RPC calls must not bypass closure, while existing admin edits remain available.

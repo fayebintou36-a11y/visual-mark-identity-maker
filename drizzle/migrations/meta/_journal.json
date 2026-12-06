@@ -43,6 +43,13 @@
       "when": 1796429006502,
       "tag": "0005_registration_cap_80",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796544646779,
+      "tag": "0006_registration_deadline_dec_6",
+      "breakpoints": true
     }
   ]
 }
