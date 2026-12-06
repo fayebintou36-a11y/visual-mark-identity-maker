@@ -31,7 +31,7 @@ export function RegistrationClock() {
       </time>
       <p className="mt-3 min-h-5 text-xs capitalize text-navy-foreground/70">{clock?.day ?? "\u00a0"}</p>
       <div className="mt-3 flex items-center gap-2 text-xs font-medium text-sn-yellow">
-        <span className="size-1.5 rounded-full bg-sn-yellow" /> Clôturé le 6 décembre à 00 h
+        <span className="size-1.5 rounded-full bg-sn-yellow" /> Clôturé le 6 décembre à 23 h 59
       </div>
     </div>
   );

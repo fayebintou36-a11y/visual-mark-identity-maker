@@ -50,6 +50,13 @@
       "when": 1796544646779,
       "tag": "0006_registration_deadline_dec_6",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796547313497,
+      "tag": "0007_registration_deadline_dec_6_2359",
+      "breakpoints": true
     }
   ]
 }
